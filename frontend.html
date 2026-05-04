@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Phone Verification</title>
+</head>
+<body>
+  <h2>Phone Verification</h2>
+
+  <input id="phone" placeholder="Enter phone" />
+  <button onclick="sendOTP()">Send OTP</button>
+
+  <br><br>
+
+  <input id="otp" placeholder="Enter OTP" />
+  <button onclick="verifyOTP()">Verify OTP</button>
+
+  <script>
+    async function sendOTP() {
+      const phone = document.getElementById("phone").value;
+
+      await fetch("http://localhost:5000/api/auth/send-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone })
+      });
+
+      alert("OTP Sent");
+    }
+
+    async function verifyOTP() {
+      const phone = document.getElementById("phone").value;
+      const otp = document.getElementById("otp").value;
+
+      const res = await fetch("http://localhost:5000/api/auth/verify-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone, otp })
+      });
+
+      const data = await res.json();
+      alert(JSON.stringify(data));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+
+npm install serverless-http ---> To deploy on AWS Lambda + API Gateway
